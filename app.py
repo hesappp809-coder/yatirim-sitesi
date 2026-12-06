@@ -255,6 +255,7 @@ label,.lbl{font-size:14px;font-weight:600}
 .steps b{font-size:18px}.steps p{margin:6px 0 0;line-height:1.5;color:#4B5A54}
 .warn{margin-top:40px;padding:16px 20px;border-radius:12px;background:#FFF4E5;color:#7A3E00;font-size:14px;line-height:1.5}
 .msg{color:#4B5A54;padding:24px 0}
+nav a.ig{margin-left:0;background:#0F7B5F;color:#fff;font-weight:600;padding:10px 16px;border-radius:999px}
 .foot{margin-top:32px;padding-top:20px;border-top:1px solid #DDE3DF;font-size:15px;color:#4B5A54;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center}
 .foot a{color:#0B5C46;font-weight:600}
 @media(max-width:600px){h1{font-size:34px}}
@@ -262,7 +263,8 @@ label,.lbl{font-size:14px;font-weight:600}
 <nav><div style="display:flex;align-items:center;gap:10px">
 <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0F7B5F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l5-6 4 4 8-9"/><path d="M15 6h5v5"/></svg>
 <span class="sg" style="font-weight:700;font-size:22px">Olasılık</span></div>
-<div><a href="#nasil">Nasıl çalışır?</a><a href="#uyari">Yasal uyarı</a></div></nav>
+<div><a href="#nasil">Nasıl çalışır?</a><a href="#uyari">Yasal uyarı</a></div>
+<a class="ig" href="{{IG_URL}}" target="_blank" rel="noopener noreferrer">Instagram {{IG_HANDLE}}</a></nav>
 
 <div style="padding-top:40px"><h1 class="sg">Paranı ne kadar süre, nereye yatırırsan ne olabilir?</h1>
 <p class="sub">Tutarı ve süreyi seç. Canlı piyasa verisiyle geçmişe bakarak her yatırımın kâr ve zarar ihtimalini gösterelim.</p></div>
