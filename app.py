@@ -96,6 +96,8 @@ label,.lbl{font-size:14px;font-weight:600}
 .big small{font-size:14px;font-weight:500;color:#4B5A54;font-family:Inter,sans-serif}
 .bar{height:8px;border-radius:4px;background:#E7ECE9;margin-top:8px;overflow:hidden}
 .bar i{display:block;height:100%}
+.gain{margin-top:14px;font-size:15px;font-weight:600}
+.best{margin-top:16px;padding:14px 18px;border-radius:12px;background:#E6F4EE;color:#0B5C46;font-size:15px;line-height:1.5}
 .rng{display:flex;justify-content:space-between;margin-top:14px;font-size:14px;color:#4B5A54}
 .rng b{display:block;color:#12211B}
 .note{margin:12px 0 0;font-size:13px;color:#4B5A54}
@@ -138,6 +140,9 @@ label,.lbl{font-size:14px;font-weight:600}
 <script>
 let months=12;
 const fmt=n=>Math.round(n).toLocaleString('tr-TR');
+const sg=(v,a)=>{const d=v-a;return (d>=0?'+':'−')+fmt(Math.abs(d))+' TL'};
+const pc=(v,a)=>{const p=(v-a)/a*100;return (p>=0?'+':'−')+'%'+Math.abs(p).toFixed(0)};
+const clr=(v,a)=>v>=a?'#0F7B5F':'#B42318';
 const riskOf=v=>v<12?'düşük':v<25?'orta':v<40?'yüksek':'çok yüksek';
 document.getElementById('dur').onclick=e=>{
   const b=e.target.closest('button');if(!b)return;
@@ -154,16 +159,19 @@ document.getElementById('f').onsubmit=async e=>{
   go.disabled=true;out.innerHTML='<p class="msg">Canlı veri çekiliyor...</p>';
   try{
     const d=await (await fetch(`/api/analyze?amount=${amount}&months=${months}`)).json();
+    const best=[...d.results].sort((a,b)=>b.median-a.median)[0];
     const label=months<12?`${months} ay`:`${months/12} yıl`;
     out.innerHTML=`<div class="head"><h2 class="sg">${fmt(amount)} TL, ${label} için sonuçlar</h2>
       <div class="live"><i></i>Canlı veri · son güncelleme ${d.asof}</div></div>
+      ${best?`<div class="best">Ortanca senaryoda en çok kazandıran: <b>${best.name}</b> · ${sg(best.median,amount)} (${pc(best.median,amount)})</div>`:''}
       <div class="grid">`+d.results.map(r=>{
         const col=r.prob_profit>=60?'#0F7B5F':'#B45309';
         return `<div class="card"><div class="top"><b>${r.name}</b><span class="risk">Risk: ${riskOf(r.vol)}</span></div>
         <div class="big sg">%${r.prob_profit.toFixed(0)} <small>kâr ihtimali</small></div>
         <div class="bar"><i style="width:${r.prob_profit}%;background:${col}"></i></div>
-        <div class="rng"><span>Kötü<b style="color:#B42318">${fmt(r.p5)}</b></span><span>Orta<b>${fmt(r.median)}</b></span><span>İyi<b style="color:#0F7B5F">${fmt(r.p95)}</b></span></div></div>`}).join('')+
-      `</div><p class="note">Kötü = en kötü %5 senaryo · Orta = ortanca senaryo · İyi = en iyi %5 senaryo.</p>`;
+        <div class="gain" style="color:${clr(r.median,amount)}">Olası kazanç: ${sg(r.median,amount)} (${pc(r.median,amount)})</div>
+        <div class="rng"><span>Kötü (%5)<b style="color:${clr(r.p5,amount)}">${sg(r.p5,amount)}</b></span><span>Orta<b style="color:${clr(r.median,amount)}">${sg(r.median,amount)}</b></span><span>İyi (%95)<b style="color:${clr(r.p95,amount)}">${sg(r.p95,amount)}</b></span></div></div>`}).join('')+
+      `</div><p class="note">Kazanç ve zarar tutarları, yatırdığın tutara göre simülasyon sonuçlarıdır. Kötü = en kötü %5 senaryo · Orta = ortanca senaryo · İyi = en iyi %5 senaryo. Garanti değildir.</p>`;
   }catch(err){out.innerHTML='<p class="msg">Veri alınamadı, biraz sonra tekrar dene.</p>'}
   go.disabled=false;
 };
