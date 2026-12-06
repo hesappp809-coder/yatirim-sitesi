@@ -10,7 +10,7 @@ from fastapi import FastAPI
 from fastapi.responses import HTMLResponse
 
 # Sitenin altında görünen kişi bilgileri: buraya kendi adını soyadını yaz.
-OWNER_NAME = "Adın Soyadın"
+OWNER_NAME = "Muhammed Yılmaz"
 INSTAGRAM_URL = "https://www.instagram.com/muuhammedylmazzz/"
 INSTAGRAM_HANDLE = "@muuhammedylmazzz"
 
